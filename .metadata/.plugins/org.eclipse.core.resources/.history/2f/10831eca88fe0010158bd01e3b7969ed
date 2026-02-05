@@ -1,0 +1,13 @@
+package com.cdac.dto;
+
+import com.cdac.enums.RoleType;
+import lombok.*;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class UserLoginRequestDTO {
+
+    private String email;
+    private String password;
+}

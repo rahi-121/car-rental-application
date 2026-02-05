@@ -1,0 +1,22 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: payment-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/car_rental_payment?createDatabaseIfNotExist=true
+    username: root
+    password:9579256608
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+app:
+  booking-service-url: http://localhost:8080/api/admin/bookings
+
+razorpay:
+  key:
+    id: rzp_test_placeholder
+    secret: secret_placeholder

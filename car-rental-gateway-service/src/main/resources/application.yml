@@ -1,0 +1,54 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: 
+              - "http://localhost:5173"
+              - "http://localhost:5174"
+              - "http://localhost:3000"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: true
+      routes:
+        # Auth Service Routes
+        - id: auth-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/auth/**
+
+        # Car Service Public Routes
+        - id: car-service-public
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/public/**
+
+        # Booking Service Admin Routes (More specific first)
+        - id: booking-service-admin
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api/admin/bookings/**
+
+        # Car Service Admin Routes
+        - id: car-service-admin
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/admin/**
+
+        # Booking Service Customer Routes
+        - id: booking-service-customer
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api/customer/**
+
+        # Payment Service Routes
+        - id: payment-service
+          uri: http://localhost:8084
+          predicates:
+            - Path=/api/payment/**
